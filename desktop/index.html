@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>20-20-20 Eye Break</title>
+<style>
+:root{--bg:#EAF2F4;--ink:#12303A;--mute:#4F6B73;--line:#B9CDD2;--accent:#1F6F80;--on:#fff;--sun:#F2A93B;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1D23;--ink:#DDEBEE;--mute:#93AEB5;--line:#2C4650;--accent:#7CC8D6;--on:#0E1D23;--sun:#F2B544}}
+html{height:100%}*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+main{width:100%;max-width:30rem;padding:1.75rem 1.5rem}
+h1{font-size:1.1rem;margin:0 0 .25rem}
+.rule{margin:0;color:var(--mute)}
+.horizon{position:relative;height:96px;margin:1.75rem 0 .5rem}
+.horizon::after{content:"";position:absolute;left:0;right:0;bottom:24px;height:2px;background:var(--line)}
+.track{position:absolute;inset:0 10px}
+.sun{position:absolute;left:0;bottom:16px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 22%,transparent),0 0 36px 10px color-mix(in srgb,var(--sun) 40%,transparent)}
+.time{font-size:clamp(4.5rem,20vw,7.5rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+#status{color:var(--mute);margin:.6rem 0 1.25rem;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 1.2rem;border-radius:10px;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button.main{background:var(--accent);color:var(--on);min-width:7.5rem}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#count{margin:1.5rem 0 0;font-weight:600}
+details{margin-top:1.25rem;border-top:2px solid var(--line);padding-top:.9rem}
+summary{cursor:pointer;font-weight:600}
+.set{display:grid;grid-template-columns:1fr auto;gap:.7rem 1rem;align-items:center;margin-top:.75rem}
+.set input[type=number]{width:5.5rem;min-height:40px;font:inherit;padding:0 .6rem;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.set input[type=checkbox]{width:1.3rem;height:1.3rem;accent-color:var(--accent)}
+</style></head>
+<body><main>
+<h1>20-20-20</h1>
+<p class="rule">Every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds.</p>
+<div class="horizon" aria-hidden="true"><div class="track"><div class="sun" id="sun"></div></div></div>
+<p class="time" id="time">20:00</p>
+<p id="status" aria-live="polite"></p>
+<div class="row"><button class="main" id="go">Start</button><button id="reset">Reset</button><button id="now">Break now</button></div>
+<p id="count"></p>
+<details><summary>Settings</summary><div class="set">
+<label for="w">Work time (minutes)</label><input id="w" type="number" min="1" max="120">
+<label for="b">Break length (seconds)</label><input id="b" type="number" min="5" max="120">
+<label for="snd">Play a chime</label><input id="snd" type="checkbox">
+<label for="login">Start when I sign in to Windows</label><input id="login" type="checkbox">
+</div></details>
+</main><script src="renderer.js"></script></body></html>

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "20-20-20 Eye Break",
+  "version": "1.0",
+  "description": "Every 20 minutes, look at something 20 feet away for 20 seconds.",
+  "permissions": ["alarms", "notifications", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "20-20-20 Eye Break",
+    "default_icon": { "16": "icon16.png", "48": "icon48.png" }
+  },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

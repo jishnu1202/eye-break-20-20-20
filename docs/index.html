@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20-20-20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF2F4;--ink:#12303A;--mute:#4F6B73;--line:#B9CDD2;--accent:#1F6F80;--on-accent:#fff;--sun:#F2A93B;--brk-bg:#12303A;--brk-ink:#EAF2F4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1D23;--ink:#DDEBEE;--mute:#93AEB5;--line:#2C4650;--accent:#7CC8D6;--on-accent:#0E1D23;--sun:#F2B544;--brk-bg:#07151A;--brk-ink:#DDEBEE;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1D23;--ink:#DDEBEE;--mute:#93AEB5;--line:#2C4650;--accent:#7CC8D6;--on-accent:#0E1D23;--sun:#F2B544;--brk-bg:#07151A;--brk-ink:#DDEBEE;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;line-height:1.5}
+body.lock{overflow:hidden}
+main{width:100%;max-width:34rem;padding:2rem 1.25rem}
+h1{font-size:1.1rem;font-weight:600;margin:0 0 .25rem;letter-spacing:.01em}
+.rule{margin:0;color:var(--mute);max-width:30rem}
+.horizon{position:relative;height:96px;margin:2.25rem 0 .5rem}
+.horizon::after{content:"";position:absolute;left:0;right:0;bottom:24px;height:2px;background:var(--line)}
+.sun{position:absolute;left:0;bottom:16px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 22%,transparent),0 0 36px 10px color-mix(in srgb,var(--sun) 40%,transparent)}
+.track{position:absolute;inset:0 10px}
+.time{font-size:clamp(4.5rem,22vw,8.5rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+#status{color:var(--mute);margin:.75rem 0 1.5rem;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 1.4rem;border-radius:10px;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button.main{background:var(--accent);color:var(--on-accent);min-width:8.5rem}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#count{margin:2rem 0 0;font-weight:600}
+.tip{color:var(--mute);font-size:.92rem;margin:.25rem 0 0;max-width:30rem}
+details{margin-top:1.75rem;border-top:2px solid var(--line);padding-top:1rem}
+summary{cursor:pointer;font-weight:600;padding:.25rem 0}
+.set{display:grid;grid-template-columns:1fr auto;gap:.75rem 1rem;align-items:center;margin-top:.75rem}
+.set input[type=number]{width:5.5rem;min-height:44px;font:inherit;padding:0 .6rem;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.set input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--accent)}
+#brk{position:fixed;inset:0;z-index:5;background:var(--brk-bg);color:var(--brk-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(1.5rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
+#brk[hidden]{display:none}
+#brk h2{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:800;margin:0 0 .5rem;letter-spacing:-.02em}
+#brk p{margin:0 0 1.5rem;max-width:28rem;opacity:.85}
+#bt{font-size:clamp(6rem,34vw,13rem);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bar{width:min(22rem,80vw);height:6px;border-radius:3px;background:color-mix(in srgb,var(--brk-ink) 22%,transparent);margin:1.5rem 0 2rem;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--sun)}
+#brk button{border-color:var(--brk-ink);color:var(--brk-ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>20-20-20</h1>
+  <p class="rule">Every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds.</p>
+  <div class="horizon" aria-hidden="true"><div class="track"><div class="sun" id="sun"></div></div></div>
+  <p class="time" id="time">20:00</p>
+  <p id="status" aria-live="polite"></p>
+  <div class="row">
+    <button class="main" id="go">Start</button>
+    <button id="reset">Reset</button>
+    <button id="now">Break now</button>
+  </div>
+  <p id="count"></p>
+  <p class="tip">Pin this tab and keep it open. You will hear a chime when it is time to look away, and get a notification if this tab is in the background.</p>
+  <details>
+    <summary>Settings</summary>
+    <div class="set">
+      <label for="w">Work time (minutes)</label><input id="w" type="number" min="1" max="120" inputmode="numeric">
+      <label for="b">Break length (seconds)</label><input id="b" type="number" min="5" max="120" inputmode="numeric">
+      <label for="snd">Play a chime</label><input id="snd" type="checkbox">
+      <label for="ntf">Show notifications</label><input id="ntf" type="checkbox">
+    </div>
+  </details>
+</main>
+
+<div id="brk" role="dialog" aria-label="Eye break" hidden>
+  <h2>Look 20 feet (6 m) away</h2>
+  <p>Find something far off, like a window, a tree or the far wall, and let your eyes relax.</p>
+  <div id="bt">20</div>
+  <div class="bar"><i id="bar"></i></div>
+  <button id="skip">Skip break</button>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var KC="eye202020-cfg",KS="eye202020-stat";
+var DEF={work:20,brk:20,sound:true,notify:true};
+var cfg=Object.assign({},DEF);
+try{var s=JSON.parse(localStorage.getItem(KC)||"null");if(s)cfg=Object.assign({},DEF,s)}catch(e){}
+var day=function(){return new Date().toDateString()};
+var stat={day:day(),n:0};
+try{var t=JSON.parse(localStorage.getItem(KS)||"null");if(t&&t.day===day())stat=t}catch(e){}
+var save=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+
+var phase="idle",running=false,endAt=0,total=cfg.work*60000,left=total,audio=null;
+var fmt=function(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+
+function unlock(){
+  try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume()}catch(e){}
+}
+function askPerm(){
+  try{if(cfg.notify&&"Notification"in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
+}
+function beep(seq){
+  if(!cfg.sound)return;
+  try{
+    unlock();var t0=audio.currentTime;
+    seq.forEach(function(f,i){
+      var o=audio.createOscillator(),g=audio.createGain(),t=t0+i*0.3;
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.25,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+0.6);
+    });
+  }catch(e){}
+}
+function notify(title,body){
+  if(!cfg.notify||!document.hidden)return;
+  try{if("Notification"in window&&Notification.permission==="granted")new Notification(title,{body:body})}catch(e){}
+}
+function begin(p){
+  phase=p;running=true;
+  total=p==="work"?cfg.work*60000:cfg.brk*1000;
+  left=total;endAt=Date.now()+total;render();
+}
+function finish(){
+  if(phase==="work"){
+    beep([660,880]);
+    notify("Eye break","Look at something 20 feet (6 m) away for "+cfg.brk+" seconds.");
+    begin("break");
+  }else{
+    if(stat.day!==day())stat={day:day(),n:0};
+    if(Date.now()-endAt<5000){stat.n++;save(KS,stat)}
+    beep([880,660]);
+    notify("Break over","Back to it. Your next break is in "+cfg.work+" minutes.");
+    begin("work");
+  }
+}
+function tick(){
+  if(!running)return;
+  left=Math.max(0,endAt-Date.now());
+  if(left===0)finish();else render();
+}
+function render(){
+  var inBreak=phase==="break";
+  $("brk").hidden=!inBreak;
+  document.body.classList.toggle("lock",inBreak);
+  var p=inBreak?0:1-left/total;
+  $("sun").style.left=(p*100)+"%";
+  $("sun").style.bottom=(16+Math.sin(Math.PI*p)*50)+"px";
+  $("time").textContent=fmt(inBreak?cfg.work*60000:left);
+  $("bt").textContent=Math.ceil(left/1000);
+  $("bar").style.width=(inBreak?left/total*100:100)+"%";
+  $("status").textContent=phase==="idle"?"Press start, then get on with your work.":(running?"Focus time. Your eye break begins when the sun sets.":"Paused.");
+  $("go").textContent=phase==="idle"?"Start":(running?"Pause":"Resume");
+  $("count").textContent="Eye breaks completed today: "+stat.n;
+  document.title=phase==="idle"?"20-20-20":(inBreak?"Look away: "+Math.ceil(left/1000)+"s":fmt(left)+" | 20-20-20");
+}
+
+$("go").onclick=function(){
+  if(phase==="idle"){unlock();askPerm();begin("work")}
+  else if(running){left=Math.max(0,endAt-Date.now());running=false;render()}
+  else{endAt=Date.now()+left;running=true;render()}
+};
+$("reset").onclick=function(){phase="idle";running=false;total=left=cfg.work*60000;render()};
+$("now").onclick=function(){unlock();askPerm();begin("break")};
+$("skip").onclick=function(){begin("work")};
+
+$("w").value=cfg.work;$("b").value=cfg.brk;$("snd").checked=!!cfg.sound;$("ntf").checked=!!cfg.notify;
+function applyCfg(){
+  cfg.work=clamp(parseInt($("w").value,10)||20,1,120);
+  cfg.brk=clamp(parseInt($("b").value,10)||20,5,120);
+  cfg.sound=$("snd").checked;cfg.notify=$("ntf").checked;
+  $("w").value=cfg.work;$("b").value=cfg.brk;
+  save(KC,cfg);
+  if(cfg.notify)askPerm();
+  if(phase==="idle")total=left=cfg.work*60000;
+  render();
+}
+["w","b","snd","ntf"].forEach(function(id){$(id).addEventListener("change",applyCfg)});
+
+setInterval(tick,250);
+document.addEventListener("visibilitychange",tick);
+render();
+})();
+</script>
+</body>
+</html>

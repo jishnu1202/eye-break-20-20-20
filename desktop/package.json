@@ -1,0 +1,10 @@
+{
+  "name": "eye-break-20-20-20",
+  "productName": "20-20-20 Eye Break",
+  "version": "1.0.0",
+  "description": "Desktop timer for the 20-20-20 eye rest rule.",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "license": "MIT",
+  "devDependencies": { "electron": "^45.5.0" }
+}

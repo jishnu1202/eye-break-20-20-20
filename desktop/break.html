@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Eye break</title>
+<style>
+html,body{height:100%;margin:0}
+body{background:#12303A;color:#EAF2F4;font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box;border:2px solid #F2A93B;-webkit-user-select:none;user-select:none}
+h1{font-size:26px;margin:0 0 4px}
+p{margin:0;opacity:.85;max-width:380px}
+#t{font-size:104px;font-weight:800;line-height:1.1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.bar{width:300px;height:6px;border-radius:3px;background:rgba(234,242,244,.22);margin:6px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#F2A93B}
+button{font:inherit;font-weight:600;height:40px;padding:0 18px;border-radius:8px;border:2px solid #EAF2F4;background:transparent;color:#EAF2F4;cursor:pointer}
+button:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+</style></head>
+<body>
+<h1>Look 20 feet (6 m) away</h1>
+<p>Find something far off, like a window, a tree or the far wall, and let your eyes relax.</p>
+<div id="t">20</div>
+<div class="bar"><i id="bar"></i></div>
+<button id="skip">Skip break</button>
+<script src="break.js"></script>
+</body></html>
