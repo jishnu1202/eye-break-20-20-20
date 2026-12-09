@@ -38,6 +38,8 @@ The Windows release is Electron's prebuilt Windows runtime with the files from `
 
 Open `docs/index.html` in a browser, or use the GitHub Pages link if this repository has one. The tab must stay open for the timer to run.
 
+> This is a break reminder, not medical advice.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
