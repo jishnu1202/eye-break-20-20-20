@@ -2,6 +2,11 @@
 
 A small timer that reminds you to follow the **20-20-20 rule**: every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds.
 
+<p>
+  <img src="screenshots/main-window.png" alt="Main timer window" width="320">
+  <img src="screenshots/break-window.png" alt="Eye break reminder" width="320">
+</p>
+
 It comes in three forms. Pick whichever suits you.
 
 ## Desktop app (Windows)
